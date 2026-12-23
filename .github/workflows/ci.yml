@@ -25,7 +25,7 @@ jobs:
   # Formatting check — fast, runs on every PR
   fmt:
     name: cargo fmt
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v5
       - uses: dtolnay/rust-toolchain@stable
@@ -36,7 +36,7 @@ jobs:
   # Frontend build + typecheck (needs to run before clippy/test so frontend/dist exists)
   frontend:
     name: frontend typecheck + build
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v5
       - uses: pnpm/action-setup@v6
@@ -63,7 +63,7 @@ jobs:
   clippy:
     name: cargo clippy
     needs: frontend
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v5
       - uses: dtolnay/rust-toolchain@stable
