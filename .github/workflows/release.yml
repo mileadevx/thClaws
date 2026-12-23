@@ -422,7 +422,7 @@ jobs:
   release:
     name: Publish release
     needs: [build, macos-dmg]
-    runs-on: ubuntu-22.04
+    runs-on: [self-hosted, linux, x64]
     # Inherits the same `release` environment as the build job so
     # the GitHub Releases publish only happens after the same
     # protection rules pass.
